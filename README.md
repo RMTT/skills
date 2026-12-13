@@ -12,6 +12,13 @@ Run these five skills in order: `lets-talk`, `to-spec`, `to-tasks`, `implement`,
 4. **[`implement`](skills/implement/SKILL.md).** Implement one task at a time with modular code and all paired tests written together.
 5. **[`review`](skills/review/SKILL.md).** Review changes top-down in order: integration and end-to-end tests, module spec tests, unit tests, and implementation.
 
+## Repository layout
+
+- **`skills/`.** Contains first-party skills maintained directly in this repository.
+- **[`packs/`](packs/README.md).** Contains skill packs built from relative symlinks to skills in `skills/` or `vendors/`.
+- **[`vendors/`](vendors/README.md).** Stores selected directories from third-party skill repositories tracked in `vendors/manifest.json`.
+- **[`justfile`](justfile).** Runs shallow sparse-checkout commands to add, list, update, and remove third-party skill repositories in `vendors/`.
+
 ## Artifacts layout
 
 ```text
