@@ -1,1 +1,10 @@
-{}
+{
+  "unslop": {
+    "branch": "main",
+    "paths": [
+      "skills/unslop"
+    ],
+    "rev": "896748a3220f50b16070b065941d9abba9e9b4f3",
+    "url": "https://github.com/heydamir/unslop"
+  }
+}
