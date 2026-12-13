@@ -38,4 +38,11 @@ Run these five skills in order: `lets-talk`, `to-spec`, `to-tasks`, `implement`,
 
 ## Installation
 
-All five skills live under `skills/<name>/SKILL.md` with `disable-model-invocation: true`. Invoke each skill by name, such as `/lets-talk`, `/to-spec`, `/to-tasks`, `/implement`, or `/review`.
+All five workflow skills live under `skills/<name>/SKILL.md` with `disable-model-invocation: true`, and `packs/` groups skills with relative symlinks. GitHub Actions publishes dereferenced copies of `packs/` to the `dist` branch, so you can install any pack directly with `npx skills add`:
+
+```bash
+npx skills add https://github.com/RMTT/skills/tree/dist/packs/top-down --skill '*' -y
+npx skills add https://github.com/RMTT/skills/tree/dist/packs/basic --skill '*' -y
+```
+
+Invoke each top-down workflow skill by name: `/lets-talk`, `/to-spec`, `/to-tasks`, `/implement`, or `/review`.

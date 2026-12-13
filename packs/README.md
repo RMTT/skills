@@ -7,6 +7,15 @@ Each subdirectory under `packs/` is a skill pack built from relative symlinks to
 - `packs/top-down/` links five skills from `skills/`: `lets-talk`, `to-spec`, `to-tasks`, `implement`, and `review`.
 - `packs/basic/` links three skills from `vendors/`: `unslop`, `archify`, and `archify-pr`.
 
+## Installing a pack
+
+The workflow in [`.github/workflows/publish-dist.yml`](../.github/workflows/publish-dist.yml) publishes dereferenced copies of `packs/` to the `dist` branch on every push to `main`. Install a pack directly from `dist` with `npx skills add`:
+
+```bash
+npx skills add https://github.com/RMTT/skills/tree/dist/packs/top-down --skill '*' -y
+npx skills add https://github.com/RMTT/skills/tree/dist/packs/basic --skill '*' -y
+```
+
 ## Adding skills to a pack
 
 Run these commands from the repository root.

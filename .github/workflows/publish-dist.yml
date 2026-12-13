@@ -1,0 +1,76 @@
+name: Publish dist packs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "packs/**"
+      - "skills/**"
+      - "vendors/**"
+      - ".github/workflows/publish-dist.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-dist
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and publish dereferenced packs to dist
+        run: |
+          set -euo pipefail
+
+          broken="$(find packs -type l ! -exec test -e {} \; -print)"
+          if [[ -n "$broken" ]]; then
+            echo "Error: broken symlinks found in packs/:" >&2
+            echo "$broken" >&2
+            exit 1
+          fi
+
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+
+          cp -RL packs "$tmp/packs"
+          if [[ -f LICENSE ]]; then
+            cp LICENSE "$tmp/LICENSE"
+          fi
+
+          remaining_symlinks="$(find "$tmp/packs" -type l)"
+          if [[ -n "$remaining_symlinks" ]]; then
+            echo "Error: symlinks remain in dereferenced output:" >&2
+            echo "$remaining_symlinks" >&2
+            exit 1
+          fi
+
+          shopt -s nullglob
+          pack_dirs=("$tmp"/packs/*/)
+          if [[ "${#pack_dirs[@]}" -eq 0 ]]; then
+            echo "Error: no pack directories found under packs/." >&2
+            exit 1
+          fi
+          for pack_dir in "${pack_dirs[@]}"; do
+            if ! find "$pack_dir" -name SKILL.md -print -quit | grep -q .; then
+              echo "Error: pack '$pack_dir' contains no SKILL.md files." >&2
+              exit 1
+            fi
+          done
+
+          git checkout --orphan dist
+          git rm -rf . >/dev/null
+          git clean -fd
+          cp -R "$tmp"/. .
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish packs from ${GITHUB_SHA:0:7}"
+          git push --force origin dist
