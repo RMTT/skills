@@ -5,6 +5,7 @@ Each subdirectory under `packs/` is a skill pack built from relative symlinks to
 ## Available packs
 
 - `packs/top-down/` links five skills from `skills/`: `lets-talk`, `to-spec`, `to-tasks`, `implement`, and `review`.
+- `packs/basic/` links three skills from `vendors/`: `unslop`, `archify`, and `archify-pr`.
 
 ## Adding skills to a pack
 
