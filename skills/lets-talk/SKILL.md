@@ -25,15 +25,15 @@ Progress top-down through these four levels, settling higher-level decisions bef
 3. **Module architecture.** Define the module breakdown, single responsibilities, public interfaces, seams, and common usage scenarios, which establish the module spec tests.
 4. **Critical paths and corner cases.** Define critical entities such as functions, structs, classes, and state machines, along with exact boundaries, invariants, and failure states, which establish the unit tests.
 
-Work in rounds over the open decisions whose prerequisites are settled. Ask all open decisions at the current level in one round. Number each question and give a recommended answer phrased so replying "yes" accepts it:
+Work in rounds over the open decisions whose prerequisites are settled, using your interactive ask-question tool (such as `ask_question`, `AskUserQuestion`, or `request_user_input`) to interact with the user:
 
-```markdown
-1. **Topic.** Decision question and options.
-   Recommended: Default choice and brief reason.
-```
+- **Batch each round.** Ask the open decisions at the current level together in one tool call; split into consecutive calls only if the tool caps questions per call.
+- **Give concrete options with a recommendation.** Frame each decision with clear choices, putting the recommended option first, labeled `(Recommended)`, with a brief reason. Use multi-select when choices are not mutually exclusive, and rely on the tool's built-in custom/other input when provided rather than adding a manual "Other" option.
+- **Share brief context alongside questions.** Before calling the tool, concisely state any relevant repository facts or decisions settled so far when needed to frame the choices.
+- **Fallback.** Only fall back to numbered plain-text questions with a recommended default if no ask-question tool is available in your environment.
 
 When you revise an existing spec, name every downstream task or paired test in `.scratch/<feature-slug>/tasks/` that the change invalidates.
 
 ### 3. Completion criterion
 
-Stop when all four levels and out-of-scope boundaries have no open decisions and the user confirms shared understanding. Keep this stage to discussion only. Summarize the agreed decisions top-down and tell the user to run `/to-spec`.
+When all four levels and out-of-scope boundaries have no open decisions, summarize the agreed decisions top-down and use the ask-question tool (or plain text if unavailable) to confirm shared understanding or identify anything to revise. Keep this stage to discussion only. Once the user confirms, stop and tell the user to run `/to-spec`.
