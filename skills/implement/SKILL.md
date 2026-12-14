@@ -1,12 +1,12 @@
 ---
 name: implement
-description: Implement tasks from .scratch/ with modular code and paired tests written together.
+description: Implement tasks from .scratch/ with modular code, paired tests, and related repository document updates.
 disable-model-invocation: true
 ---
 
 # Implement
 
-Execute one task at a time from `.scratch/<feature-slug>/tasks/`. Write modular code and its paired tests together.
+Execute one task at a time from `.scratch/<feature-slug>/tasks/`. Write modular code and its paired tests together, and keep related repository documents up to date.
 
 ## Process
 
@@ -33,10 +33,16 @@ Build the implementation and every paired test listed in the task together insid
 
 Derive expected test outcomes from `spec.md` or worked examples, independent of the implementation's internal formula.
 
-### 4. Verify and update task status
+### 4. Update related repository documents
 
-Run targeted tests while iterating. After the final edit, run the repository's typecheck and lint commands if configured, and run the full test suite. In the task file, check off completed boxes and set `Status. done`.
+Before finishing the task, search the repository for existing documentation affected by your changes and update it to match the implemented behavior. Check relevant files such as `README.md`, package or module READMEs, `docs/`, API or CLI references, configuration guides, examples, and repository guidance files (such as `AGENTS.md`, `CONTRIBUTING.md`, or architecture docs).
 
-### 5. Completion criterion
+Keep updates scoped to documents affected by the task: update descriptions, interfaces, usage examples, configuration, or architecture notes to reflect added, changed, or removed behavior, and avoid creating speculative new docs or rewriting unrelated sections unless the task or repository conventions call for it. Do not treat `.scratch/` artifacts as repository documentation or edit `spec.md` here instead of backtracking.
 
-Confirm that all paired tests, typecheck and lint checks, and the full test suite pass after the final edit, and confirm that the task file has `Status. done`. Report a concise summary grouped by modules and the three test tiers, and tell the user to run `/review` next.
+### 5. Verify and update task status
+
+Run targeted tests while iterating. After the final code, test, and documentation edits, run the repository's typecheck, lint, and documentation checks if configured, and run the full test suite. In the task file, check off completed boxes and set `Status. done`.
+
+### 6. Completion criterion
+
+Confirm that all paired tests, typecheck and lint checks, and the full test suite pass after the final edit, that related repository documents have been updated (or verified unaffected), and that the task file has `Status. done`. Report a concise summary grouped by modules, the three test tiers, and updated documents, and tell the user to run `/review` next.
