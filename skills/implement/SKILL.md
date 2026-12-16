@@ -1,12 +1,12 @@
 ---
 name: implement
-description: Implement tasks from .scratch/ with modular code, paired tests, and related repository document updates.
+description: Implement tasks from .scratch/ with modular, readable code, paired tests, and related repository document updates.
 disable-model-invocation: true
 ---
 
 # Implement
 
-Execute one task at a time from `.scratch/<feature-slug>/tasks/`. Write modular code and its paired tests together, and keep related repository documents up to date.
+Execute one task at a time from `.scratch/<feature-slug>/tasks/`. Write modular, readable code and its paired tests together, and keep related repository documents up to date.
 
 ## Process
 
@@ -22,11 +22,12 @@ If exploration, coding, or test design reveals a spec contradiction, a missing 8
 
 Keep behavior faithful to the spec and keep assertions honest. Clarify gaps by backtracking instead of inventing unagreed behavior or weakening tests to pass.
 
-### 3. Write modular code and paired tests together
+### 3. Write modular, readable code and paired tests together
 
 Build the implementation and every paired test listed in the task together inside the same task. Never defer tests to later tasks:
 
 - **Modularity.** Give each module a single responsibility and a small public interface. Inject collaborators through seams, keep functions focused, and avoid thin pass-through wrappers.
+- **Readability.** Favor clear, straightforward code over clever tricks, dense expressions, or premature abstractions. Use descriptive, domain-consistent names, keep control flow flat with early returns instead of deep nesting, and follow repository conventions. Write code and tests whose intent is clear without narration, reserving brief comments for non-obvious invariants or why a trade-off exists.
 - **Integration and end-to-end tests.** Cover the task's 80% core scenarios across real seams. Mock only external non-deterministic boundaries.
 - **Module spec tests.** For each created or modified module, test common usage scenarios through its public interface so tests keep passing after internal refactors.
 - **Unit tests.** Write unit tests only on critical paths or critical entities such as functions, structs, and classes. Test only corner cases such as boundaries, invariants, and failure states, and skip unit tests on trivial helpers or duplicate happy paths.
@@ -41,7 +42,7 @@ Keep updates scoped to documents affected by the task: update descriptions, inte
 
 ### 5. Verify and update task status
 
-Run targeted tests while iterating. After the final code, test, and documentation edits, run the repository's typecheck, lint, and documentation checks if configured, and run the full test suite. In the task file, check off completed boxes and set `Status. done`.
+Run targeted tests while iterating. Before finalizing, review your diff to simplify convoluted control flow, unclear names, or unnecessary complexity introduced while iterating. After the final code, test, and documentation edits, run the repository's typecheck, lint, and documentation checks if configured, and run the full test suite. In the task file, check off completed boxes and set `Status. done`.
 
 ### 6. Completion criterion
 

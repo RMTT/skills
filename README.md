@@ -9,7 +9,7 @@ Run these five skills in order: `lets-talk`, `to-spec`, `to-tasks`, `implement`,
 1. **[`lets-talk`](skills/lets-talk/SKILL.md).** Discuss requirements top-down across four levels: problem and out-of-scope boundaries, the 80% core usage scenarios, module responsibilities and seams, and critical corner cases.
 2. **[`to-spec`](skills/to-spec/SKILL.md).** Synthesize the agreed discussion into `.scratch/<feature-slug>/spec.md`.
 3. **[`to-tasks`](skills/to-tasks/SKILL.md).** Break the spec into ordered, modular tasks under `.scratch/<feature-slug>/tasks/<NN>-<slug>.md` with paired tests across all three tiers.
-4. **[`implement`](skills/implement/SKILL.md).** Implement one task at a time with modular code, paired tests written together, and updates to related repository documents.
+4. **[`implement`](skills/implement/SKILL.md).** Implement one task at a time with modular, readable code, paired tests written together, and updates to related repository documents.
 5. **[`review`](skills/review/SKILL.md).** Review changes top-down in order: integration and end-to-end tests, module spec tests, unit tests, and implementation.
 
 ## Repository layout
