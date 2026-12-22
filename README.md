@@ -1,6 +1,6 @@
 # RMT's development skills
 
-This repository contains five user-invoked skills for top-down specification, task breakdown, modular implementation with paired tests, and top-down code review.
+This repository contains first-party development skills—five user-invoked skills for top-down specification, task breakdown, modular implementation with paired tests, and top-down code review, plus standalone utility skills—along with curated skill packs.
 
 ## Workflow
 
@@ -11,6 +11,10 @@ Run these five skills in order: `lets-talk`, `to-spec`, `to-tasks`, `implement`,
 3. **[`to-tasks`](skills/to-tasks/SKILL.md).** Break the spec into ordered, modular tasks under `.scratch/<feature-slug>/tasks/<NN>-<slug>.md` with paired tests across all three tiers.
 4. **[`implement`](skills/implement/SKILL.md).** Implement one task at a time with modular, readable, efficient code, paired tests written together, and updates to related repository documents.
 5. **[`review`](skills/review/SKILL.md).** Review changes top-down in order: integration and end-to-end tests, module spec tests, unit tests, and implementation.
+
+## Standalone skills
+
+- **[`devenv`](skills/devenv/SKILL.md).** Create or update a reproducible development environment using a plain Nix flake (`flake.nix`, `flake.lock`) and `direnv` (`.envrc`). Included in `packs/basic`.
 
 ## Repository layout
 
@@ -38,11 +42,11 @@ Run these five skills in order: `lets-talk`, `to-spec`, `to-tasks`, `implement`,
 
 ## Installation
 
-All five workflow skills live under `skills/<name>/SKILL.md` with `disable-model-invocation: true`, and `packs/` groups skills with relative symlinks. GitHub Actions publishes dereferenced copies of `packs/` to the `dist` branch, so you can install any pack directly with `npx skills add`:
+First-party skills live under `skills/<name>/SKILL.md`, and `packs/` groups skills with relative symlinks. The five top-down workflow skills set `disable-model-invocation: true`, while standalone skills such as `devenv` can be invoked automatically by the agent or explicitly by name. GitHub Actions publishes dereferenced copies of `packs/` to the `dist` branch, so you can install any pack directly with `npx skills add`:
 
 ```bash
 npx skills add https://github.com/RMTT/skills/tree/dist/packs/top-down --skill '*' -y
 npx skills add https://github.com/RMTT/skills/tree/dist/packs/basic --skill '*' -y
 ```
 
-Invoke each top-down workflow skill by name: `/lets-talk`, `/to-spec`, `/to-tasks`, `/implement`, or `/review`.
+Invoke each top-down workflow skill by name: `/lets-talk`, `/to-spec`, `/to-tasks`, `/implement`, or `/review`. Standalone skills such as `/devenv` can also be invoked explicitly or triggered automatically when relevant.
