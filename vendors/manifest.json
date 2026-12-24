@@ -1,4 +1,13 @@
 {
+  "demolab": {
+    "branch": "main",
+    "paths": [
+      "skills/deep-research",
+      "skills/research-visuals"
+    ],
+    "rev": "5fea8df7114d443f147665f2c9917889361c1444",
+    "url": "https://github.com/google-gemini/demolab"
+  },
   "unslop": {
     "branch": "main",
     "paths": [
